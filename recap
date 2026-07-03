@@ -1,0 +1,48 @@
+🕵️ L'histoire de votre projet — Racontée comme une enquête
+
+Le point de départ
+On a un dataset de 5000 utilisateurs d'un réseau social. Et on a une question : pourquoi certains utilisateurs sont beaucoup plus engagés que d'autres ?
+Avant de chercher la réponse, on nettoie les données parce qu'elles sont pleines d'erreurs — des âges de 520 ans, des -1 qui signifient "donnée absente", des textes mal écrits comme "frEE". Si on analyse des données sales, nos conclusions seront fausses. Donc on nettoie d'abord, on analyse ensuite.
+
+Chapitre 1 — La fausse piste
+La première chose qu'on pense naturellement c'est : "les gens qui paient Premium sont sûrement plus engagés, non ?"
+C'est logique. Ils paient donc ils sont plus investis. Donc on compare Free et Premium sur 3 métriques.
+Et là — surprise. Aucune différence. Moins de 4% d'écart partout. Payer ne change rien.
+C'est une fausse piste. Mais cette fausse piste est utile parce qu'elle nous dit une chose importante : ce n'est pas le profil de l'utilisateur qui compte (son abonnement, sa région, son genre). C'est autre chose.
+Donc on se pose la vraie question : si ce n'est pas l'abonnement, qu'est-ce qui explique l'engagement ?
+
+Chapitre 2 — On cherche le vrai coupable
+On décide de regarder les comportements des utilisateurs. Ce qu'ils font concrètement sur la plateforme.
+On teste plusieurs variables : le nombre de sessions, les commentaires écrits, les stories postées, les likes reçus...
+On calcule pour chacune sa corrélation avec l'engagement. Et on compare deux types de corrélation : linéaire et logarithmique.
+Les likes ressortent en tête. Mais pas de façon linéaire — de façon logarithmique. C'est-à-dire que la relation entre likes et engagement n'est pas une droite, c'est une courbe qui monte vite puis ralentit.
+Pour le prouver on découpe les utilisateurs en 7 tranches de likes. Et on observe quelque chose de frappant : chaque tranche gagne +10 points d'engagement. Mais la dernière tranche couvre 3100 likes alors que les autres n'en couvrent que 50.
+Même gain, 62 fois plus de likes. C'est la preuve : les premiers likes comptent énormément, les suivants de moins en moins.
+
+Chapitre 3 — On comprend le mécanisme
+Maintenant on sait que les likes jouent un rôle clé. Mais comment les utilisateurs reçoivent-ils des likes ? En postant des photos.
+Donc on croise les deux : photos postées ET likes reçus. On crée une heatmap 5×5.
+Le résultat confirme tout : l'engagement va de 88 points (peu de photos, peu de likes) à 150 points (beaucoup des deux). Soit +70%.
+Et surtout on voit que ce n'est pas l'un ou l'autre qui suffit. C'est la combinaison des deux. Et cette combinaison crée un cycle :
+
+Poster des photos → recevoir des likes → engagement qui monte → plus de visibilité → encore plus de likes → encore plus d'envie de poster
+
+C'est un cercle vertueux. Une fois qu'il tourne, il s'auto-alimente.
+
+La conclusion de l'enquête
+Au début on cherchait ce qui explique l'engagement. On a d'abord cru que c'était l'abonnement — fausse piste. Puis on a trouvé les likes — piste sérieuse. Puis on a compris que les likes venaient des photos — le mécanisme complet.
+La réponse finale : l'engagement n'est pas un trait de profil. C'est le résultat d'un comportement actif.
+Les utilisateurs les plus engagés ne sont pas ceux qui paient le plus. Ce sont ceux qui postent du contenu et reçoivent leurs premiers likes. C'est là que tout se joue.
+
+Les bonus — deux surprises en chemin
+Pendant l'analyse on a fait deux découvertes inattendues.
+Première surprise : les utilisateurs plus âgés regardent exponentiellement plus de vidéos (corrélation de 0,84 — très forte). Mais cette découverte est isolée, elle n'est pas liée au cycle vertueux donc on la met en bonus.
+Deuxième surprise : les colonnes GPS contiennent des coordonnées impossibles (742 en latitude alors que le max réel est 90). En traçant ces points, ils dessinent le mot "NOTES". Quelqu'un avait caché un message dans les données. C'est de la stéganographie.
+
+En résumé — le fil de l'histoire en 4 phrases
+
+
+On nettoie les données pour ne pas analyser des erreurs.
+On croit que l'abonnement explique tout — mais non, c'est une fausse piste.
+On découvre que les likes influencent l'engagement de façon logarithmique.
+On comprend que photos + likes créent un cycle vertueux qui explique +70% d'écart d'engagement.
